@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block titulo %}Bares — De tapeo por Cádiz{% endblock %}
+
+{% block contenido %}
+<h1>Bares</h1>
+
+<ul>
+{% for bar in bares %}
+    <li>
+        <a href="{% url 'detalle' bar.id %}">{{ bar.nombre|safe}}</a>
+        — {{ bar.barrio }}
+    </li>
+{% empty %}
+    <li>No hay bares (todavía).</li>
+{% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block contenido %}
+<p>Total de bares: {{ bares|length }}</p>
+<h2>Bares por barrio</h2>
+<ul>
+{% for barrio, total in total_barrios.items %}
+    <li>{{ barrio }}: {{ total }}</li>
+{% endfor %}
+</ul>
+{% endblock %}
