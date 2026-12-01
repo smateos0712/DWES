@@ -10,7 +10,12 @@
 <p>Especialidad: {{ bar.especialidad }}</p>
 <p>Precio medio: {{ bar.precio }} €</p>
 <p>Fundado: {{ bar.fundado }} €</p>
-<p>Bares en el barrio: {{bares_por_barrio}}</p>
+<p>Bares en el barrio: </p>
+<ul>
+    {% for otro in bares_por_barrio %}
+        <li>{{ otro.nombre }} ({{ otro.especialidad }}, {{ otro.precio }} €)</li>
+    {% endfor %}
+</ul>
 {% if bar.precio <= 20 %}
     <p>Bar económico.</p>
 {% else %}

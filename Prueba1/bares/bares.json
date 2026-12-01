@@ -5,5 +5,13 @@
     {"id": 2, "nombre": "El Faro", "barrio": "El Pópulo",
      "especialidad": "choco frito", "precio": 30},
     {"id": 3, "nombre": "Bar Cañailla", "barrio": "La Viña",
-     "especialidad": "cañailla", "precio": 22}
+     "especialidad": "cañailla", "precio": 22},
+     {"id": 4, "nombre": "Mesón del Aprestador", "barrio": "Santa María",
+     "especialidad": "garbanzos con chocos", "precio": 16},
+    {"id": 5, "nombre": "Taberna Óleo", "barrio": "El Pópulo",
+     "especialidad": "atún de almadraba", "precio": 25},
+    {"id": 6, "nombre": "La Tapería de la Viña", "barrio": "La Viña",
+     "especialidad": "papas aliñás", "precio": 12},
+    {"id": 7, "nombre": "Bodeguita Santa María", "barrio": "Santa María",
+     "especialidad": "chicharrones", "precio": 14}
 ]

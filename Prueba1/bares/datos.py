@@ -24,10 +24,11 @@ def buscar_bares(termino: str) -> list[dict]:
 
     La comparación ignora mayúsculas y minúsculas.
     """
-    termino = termino.casefold()
     resultados = []
     for bar in BARES:
-        if termino in bar["nombre"].casefold():
+        if normalizar(termino) in normalizar(bar["nombre"]):
+            resultados.append(bar)
+        if normalizar(termino) in normalizar(bar["especialidad"]):
             resultados.append(bar)
     return resultados
 
@@ -38,3 +39,12 @@ def bares_por_barrio(barrio:str) -> list[dict]:
           bares_por_barrio.append({"id": bar["id"], "nombre": bar["nombre"], "barrio": bar["barrio"],"especialidad": bar["especialidad"], "precio": bar["precio"]})
     return bares_por_barrio  
 
+def normalizar (texto:str) -> str:
+    # Uso str.maketrans() para crear una tabla de reemplazos que cambia las
+    # vocales con tilde por vocales sin tilde. translate(TABLA) devuelve una
+    # cadena nueva con esos cambios. Antes paso todo a minúsculas con casefold().
+    TABLA = str.maketrans("áéíóúü", "aeiouu")
+    convertido=texto.casefold().translate(TABLA)
+    return convertido
+
+#Respuesta Ejercicio 3 - Datos en memoria. Si hacemos un append de un bar desde el shell no lo vemos en el  navegador porque runserver y shell son procesos distintos y cada uno carga su propia copia de BARES.
