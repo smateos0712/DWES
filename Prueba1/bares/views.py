@@ -1,6 +1,8 @@
 from django.http import HttpResponse,HttpResponseNotFound
 from django.utils.html import escape
 from django.shortcuts import render
+from django.shortcuts import redirect
+from django.http import Http404
 from bares import datos
 
 
@@ -16,9 +18,10 @@ def listado(request):
 
 def detalle(request, pk):
     bar = datos.obtener_bar(pk)
-    bares_por_barrio = datos.bares_por_barrio(bar["barrio"])
     if bar is None:
-        return HttpResponseNotFound("No hay ningún bar con ese identificador.")
+        #return HttpResponseNotFound("No hay ningún bar con ese identificador.")
+        raise Http404("No hay ningún bar con ese identificador.")
+    bares_por_barrio = datos.bares_por_barrio(bar["barrio"])
     contexto = { "bar": bar, "bares_por_barrio": bares_por_barrio}
     return render(request, "bares/detalle.html",contexto)
 
@@ -77,12 +80,9 @@ def sugerir(request):
 
         errores = validar_sugerencia(valores)
 
+        #éxito: no dibujamos nada en la vista sugerir, la mandamos a otra url.
         if not errores:
-            resumen = {
-                "nombre": valores["nombre"],
-                "barrio": valores["barrio"],
-                "precio": float(valores["precio"].replace(",", ".")),
-            }
+            return redirect('sugerencia_enviada')
 
     contexto = {
         "valores": valores,
@@ -102,6 +102,9 @@ def sugerir(request):
     # if len(valores) > 1:
     #     aviso = "<p>El parámetro q llegó repetido; solo se atiende al primero.</p>"
     # return HttpResponse(f"{aviso}<p>Buscando «{escape(termino)}»...</p>".casefold())
+
+def sugerencia_enviada(request):
+    return render(request, "bares/sugerencia_enviada.html")
 
 # def portada(request):
 #     #import ipdb; ipdb.set_trace()
