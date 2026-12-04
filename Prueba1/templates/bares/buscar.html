@@ -8,12 +8,25 @@
     <form action="{% url 'buscar' %}" method="get">
         <label for ="q">Término de búsqueda</label>
         <input type="text" id="q" name="q" value="{{ q }}">
+        <label for="barrio">Barrio</label>
+        <select name="barrio" id="barrio">
+            <option value="">Todos los barrios</option>
+            {% for b in lista_barrios %}
+                <option value="{{ b }}" {% if b == barrio %}selected {% endif %}>{{ b }}</option>
+            {% endfor %}
+        </select>
         <button type="submit">Buscar</button>
     </form>
 
-    {% if q %}
-        <p>{{ resultados|length }} resultado {{resultados|length|pluralize}} para «{{ q }}».</p>
+    {% if q and barrio %}
+        <p>{{ resultados|length }} resultado{{resultados|length|pluralize}} para «{{ q }}» en «{{ barrio }}».</p>
     
+    {% elif q and not barrio %}
+        <p>{{ resultados|length }} resultado{{resultados|length|pluralize}} para «{{ q }}».</p>
+
+    {% elif barrio and not q %}
+        <p>{{ resultados|length }} bar{{resultados|length|pluralize:"es"}} en el barrio «{{ barrio }}».</p>
+
     {% else %}
         <p>Mostrando los {{resultados|length}} bares de la guía.</p>
     {% endif %}

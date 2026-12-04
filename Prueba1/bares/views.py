@@ -38,12 +38,10 @@ def inspector(request):
 
 def buscar(request):
     termino = request.GET.get("q","").strip()
-
-    if termino:
-        resultado = datos.buscar_bares(termino)
-    else:
-        resultado = datos.listar_bares()
-    contexto = {"resultados": resultado, "q": termino}
+    barrio = request.GET.get("barrio","").strip()
+    lista_barrios=datos.listar_barrios()
+    resultado = datos.filtrar_bares(termino,barrio)
+    contexto = {"resultados": resultado, "q": termino,"barrio": barrio ,"lista_barrios": lista_barrios}
     return render(request, "bares/buscar.html", contexto)
 
 BARRIOS = ["La Viña", "El Pópulo", "Santa María"]

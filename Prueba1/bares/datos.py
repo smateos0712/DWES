@@ -10,6 +10,32 @@ def listar_bares() -> list[dict]:
     """Devuelve la lista completa de bares."""
     return BARES
 
+def listar_barrios() -> list:
+    lista_barrios=[]
+    for bar in BARES:
+        if bar["barrio"] not in lista_barrios:
+            lista_barrios.append(bar["barrio"])
+    return lista_barrios
+            
+            
+def filtrar_bares(termino: str, barrio: str) -> list:
+    if termino:
+        bares=buscar_bares(termino)
+        
+    else:
+        bares=listar_bares()
+        
+    if not barrio:
+        return bares
+    
+    bares_barrio=[]
+    for bar in bares:
+        if bar["barrio"]==barrio:
+            bares_barrio.append(bar)
+    return bares_barrio
+        
+        
+
 
 def obtener_bar(identificador: int) -> dict | None:
     """Devuelve el bar con ese identificador, o None si no existe."""
