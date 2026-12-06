@@ -9,13 +9,14 @@
         <a href="{% url 'portada' %}">De tapeo por Cádiz</a>
         <nav>
             <a href="{% url 'listado' %}">Bares</a>
+            <a href="{% url 'sugerir' %}">Sugerir un bar</a>
         </nav>
         <form action="{% url 'buscar' %}" method="get">
             <label for="q-cabecera">Término de búsqueda.</label>
             <input type="text" id="q-cabecera" name="q" value="{{ q }}">
             <button type="submit">Buscar</button>
         </form>
-        #Respuesta ejercicio 3 - apartado 7. Puede apuntar a url 'buscar' porque los dos formularios envían el mismo parámetro q a la misma URL, así que, a la vista le llega la misma petición GET y no sabe, ni tampoco le importa desde qué formulario viene, ella solo la responde.
+        {% comment %} #Respuesta ejercicio 3 - apartado 7. Puede apuntar a url 'buscar' porque los dos formularios envían el mismo parámetro q a la misma URL, así que, a la vista le llega la misma petición GET y no sabe, ni tampoco le importa desde qué formulario viene, ella solo la responde. {% endcomment %}
     </header>
     <main>
     {% block contenido %}

@@ -73,4 +73,12 @@ def normalizar (texto:str) -> str:
     convertido=texto.casefold().translate(TABLA)
     return convertido
 
+def existe_bar(nombre:str) -> bool:
+    bares=listar_bares()
+    # Decisión: no distingo mayúsculas ni tildes, porque «casa felipe» y «Casa Felipe» son el mismo bar y si no se podría colar repetido escrito de otra forma.
+    for bar in bares:
+        if normalizar(nombre) == normalizar(bar["nombre"]):
+            return True
+    return False 
+    
 #Respuesta Ejercicio 3 - Datos en memoria. Si hacemos un append de un bar desde el shell no lo vemos en el  navegador porque runserver y shell son procesos distintos y cada uno carga su propia copia de BARES.

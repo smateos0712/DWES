@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block titulo %}Error del servidor — De tapeo por Cádiz{% endblock %}
+
+{% block contenido %}
+<h1>Error 500</h1>
+<p>Algo ha fallado en el servidor.</p>
+<p><a href="{% url 'portada' %}">Volver a la portada</a></p>
+{% endblock %}

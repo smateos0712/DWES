@@ -52,16 +52,22 @@ def validar_sugerencia(valores):
 
     if valores["nombre"] == "":
         errores.append("Escribe el nombre del bar.")
+    
+    if datos.existe_bar(valores["nombre"]):
+        errores.append("Ese bar ya está en la guía.")
 
     if valores["barrio"] not in BARRIOS:
         errores.append("Elige un barrio de la lista.")
+    
+    if len(valores["comentario"])>200:
+        errores.append("Escribe un comentario de máximo 200 caracteres.")
 
     try:
-        precio = float(valores["precio"].replace(",", "."))
+        precio = int(valores["precio"])
     except ValueError:
         precio = None
     if precio is None or not 1 <= precio <= 100:
-        errores.append("El precio medio debe ser un número entre 1 y 100.")
+        errores.append("El precio medio debe ser un número entero entre 1 y 100.")
 
     return errores
 
@@ -80,7 +86,8 @@ def sugerir(request):
 
         #éxito: no dibujamos nada en la vista sugerir, la mandamos a otra url.
         if not errores:
-            return redirect('sugerencia_enviada')
+            # Éxito: no dibujamos nada aquí; mandamos a otra URL.
+            return redirect("sugerencia_enviada")
 
     contexto = {
         "valores": valores,
@@ -103,6 +110,10 @@ def sugerir(request):
 
 def sugerencia_enviada(request):
     return render(request, "bares/sugerencia_enviada.html")
+
+def portada_antigua(request):
+    return redirect("portada", permanent=True)
+
 
 # def portada(request):
 #     #import ipdb; ipdb.set_trace()

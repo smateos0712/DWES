@@ -10,5 +10,6 @@ urlpatterns = [
     path("inspector/", views.inspector, name="inspector"),
     path("bares/sugerir/", views.sugerir, name="sugerir"),
     path("sugerir/gracias/", views.sugerencia_enviada, name="sugerencia_enviada"),
+    path("portada-antigua/", views.portada_antigua,name="portada_antigua")
     # path("acerca/", views.acerca, name="acerca")
 ]
